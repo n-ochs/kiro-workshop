@@ -139,7 +139,7 @@ Potential features for future development:
 
 ## 📝 License
 
-This project is part of a live coding demonstration for AWS re:Invent 2024.
+This project is part of a live coding demonstration for AWS re:Invent 2025.
 
 ## 🤝 Contributing
 
