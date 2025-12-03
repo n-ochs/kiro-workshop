@@ -1,0 +1,70 @@
+/* Battle Chess Animation Effects */
+
+/* Flash effect - rapid background color changes during battle */
+@keyframes battle-flash {
+  0%, 100% {
+    background-color: inherit;
+  }
+  25% {
+    background-color: #ef4444; /* red-500 */
+    box-shadow: 0 0 20px rgba(239, 68, 68, 0.8);
+  }
+  50% {
+    background-color: #f59e0b; /* amber-500 */
+    box-shadow: 0 0 20px rgba(245, 158, 11, 0.8);
+  }
+  75% {
+    background-color: #ef4444; /* red-500 */
+    box-shadow: 0 0 20px rgba(239, 68, 68, 0.8);
+  }
+}
+
+/* Shake effect - horizontal movement during battle */
+@keyframes battle-shake {
+  0%, 100% {
+    transform: translateX(0) scale(1);
+  }
+  10%, 30%, 50%, 70%, 90% {
+    transform: translateX(-4px) scale(1.05);
+  }
+  20%, 40%, 60%, 80% {
+    transform: translateX(4px) scale(1.05);
+  }
+}
+
+/* Fade out effect - piece disappears after being captured */
+@keyframes fade-out {
+  0% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+}
+
+/* Combined battle effect class */
+.battle-effect {
+  animation: battle-flash 0.4s ease-in-out, battle-shake 0.4s ease-in-out;
+}
+
+/* Fade out class for captured pieces */
+.fade-out {
+  animation: fade-out 0.4s ease-out forwards;
+}
+
+/* Battle sequence: flash and shake together, then fade */
+.battle-sequence {
+  animation: 
+    battle-flash 0.4s ease-in-out,
+    battle-shake 0.4s ease-in-out,
+    fade-out 0.4s 0.4s ease-out forwards;
+  z-index: 10;
+  position: relative;
+}
+
+/* Smooth transitions for all interactive elements */
+* {
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
